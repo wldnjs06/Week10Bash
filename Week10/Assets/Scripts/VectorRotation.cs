@@ -20,8 +20,7 @@ public class VectorRotation : MonoBehaviour
     void Update()
     {
         // 마우스 왼쪽 클릭 감지
-        if (Mouse.current != null &&
-            Mouse.current.leftButton.wasPressedThisFrame)
+        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
         {
             SetTarget();
         }
@@ -35,13 +34,10 @@ public class VectorRotation : MonoBehaviour
     private void SetTarget()
     {
         // 마우스 위치에서 Ray 생성
-        Ray ray = Camera.main.ScreenPointToRay(
-            Mouse.current.position.ReadValue()
-        );
+        Ray ray = Camera.main.ScreenPointToRay( Mouse.current.position.ReadValue() );
 
         // Ground Layer에 해당하는 바닥만 감지
-        if (Physics.Raycast(ray, out RaycastHit hit,
-                            100f, groundLayer))
+        if (Physics.Raycast(ray, out RaycastHit hit, 100f, groundLayer))
         {
             targetPosition = hit.point;
             hasTarget = true;
@@ -77,14 +73,11 @@ public class VectorRotation : MonoBehaviour
         crossProduct = Vector3.Cross(forwardDir, targetDir);
 
         // 벡터 시각화
-        Debug.DrawRay(transform.position,
-                      forwardDir * 3f, Color.blue);
+        Debug.DrawRay(transform.position, forwardDir * 3f, Color.blue);
 
-        Debug.DrawRay(transform.position,
-                      targetDir * 3f, Color.yellow);
+        Debug.DrawRay(transform.position, targetDir * 3f, Color.yellow);
 
-        Debug.DrawRay(transform.position,
-                      crossProduct * 3f, Color.red);
+        Debug.DrawRay(transform.position, crossProduct * 3f, Color.red);
 
         // 목표 방향에 도달하면 회전 중지
         if (angle < 0.01f)
